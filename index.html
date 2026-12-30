@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWE-chat Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme='dark';try{if(localStorage.getItem('theme')==='light')delete document.documentElement.dataset.theme}catch(e){}</script>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top">SWE-chat Factory</a>
+  <a href="#why">Why</a><a href="#training">Model Training</a><a href="#findings">Findings</a>
+    <a href="#traces">Traces</a><a href="#goals">Goals</a><a href="#cite">Cite</a>
+  <button id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</nav>
+
+<header id="top" class="wrap">
+  <h1>SWE-chat Factory</h1>
+  <p class="sub">Simulating complex coding user–agent interactions at scale</p>
+  <p class="pitch"><span style="white-space:nowrap">Long-context,</span> <span style="white-space:nowrap">multi-turn</span> coding sessions, with reasoning, ready to train on.</p>
+  <div class="byline">
+  <p class="authors"><span><b>Jeffrey Yang Fan Chiang</b><sup title="University of Maryland, College Park"><i class="mk umd" aria-hidden="true"></i>∗</sup></span> <span><b>Rifaa Qadri</b><sup title="University of Maryland, College Park"><i class="mk umd" aria-hidden="true"></i>∗</sup></span> <span><b>Shayan Shabihi</b><sup title="University of Maryland, College Park, Scale AI"><i class="mk umd" aria-hidden="true"></i><i class="mk scale" aria-hidden="true"></i>∗</sup></span><br class="wide-only"><span><b>Furong Huang</b><sup title="University of Maryland, College Park"><i class="mk umd" aria-hidden="true"></i></sup></span> <span><b>Udari Madhushani Sehwag</b><sup title="Scale AI"><i class="mk scale" aria-hidden="true"></i>†</sup></span> <span><b>Tom Goldstein</b><sup title="University of Maryland, College Park"><i class="mk umd" aria-hidden="true"></i>†</sup></span></p>
+  <p class="affil"><span class="t-umd"><i class="mk umd" aria-hidden="true"></i>University of Maryland, College Park</span><span class="t-scale"><i class="mk scale" aria-hidden="true"></i>Scale AI</span><span>∗ Equal contribution</span><span>† Equal advising</span></p>
+  </div>
+  <p class="buttons"><span class="btn off"><svg class="ico arxiv" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>Paper (coming soon)</span><a class="btn" href="https://github.com/CCA-sh/SWE-chat-Factory"><svg class="ico gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a><a class="btn" href="https://huggingface.co/datasets/swe-chat-factory/SWE-Chat-Factory-OpenLMs"><svg class="ico hf" viewBox="0 0 95 88" fill="none" aria-hidden="true"><path fill="#FFD21E" d="M47.21 76.5a34.75 34.75 0 1 0 0-69.5 34.75 34.75 0 0 0 0 69.5Z" /> <path fill="#FF9D0B" d="M81.96 41.75a34.75 34.75 0 1 0-69.5 0 34.75 34.75 0 0 0 69.5 0Zm-73.5 0a38.75 38.75 0 1 1 77.5 0 38.75 38.75 0 0 1-77.5 0Z" /> <path fill="#3A3B45" d="M58.5 32.3c1.28.44 1.78 3.06 3.07 2.38a5 5 0 1 0-6.76-2.07c.61 1.15 2.55-.72 3.7-.32ZM34.95 32.3c-1.28.44-1.79 3.06-3.07 2.38a5 5 0 1 1 6.76-2.07c-.61 1.15-2.56-.72-3.7-.32Z" /> <path fill="#FF323D" d="M46.96 56.29c9.83 0 13-8.76 13-13.26 0-2.34-1.57-1.6-4.09-.36-2.33 1.15-5.46 2.74-8.9 2.74-7.19 0-13-6.88-13-2.38s3.16 13.26 13 13.26Z" /> <path fill="#3A3B45" fill-rule="evenodd" d="M39.43 54a8.7 8.7 0 0 1 5.3-4.49c.4-.12.81.57 1.24 1.28.4.68.82 1.37 1.24 1.37.45 0 .9-.68 1.33-1.35.45-.7.89-1.38 1.32-1.25a8.61 8.61 0 0 1 5 4.17c3.73-2.94 5.1-7.74 5.1-10.7 0-2.34-1.57-1.6-4.09-.36l-.14.07c-2.31 1.15-5.39 2.67-8.77 2.67s-6.45-1.52-8.77-2.67c-2.6-1.29-4.23-2.1-4.23.29 0 3.05 1.46 8.06 5.47 10.97Z" clip-rule="evenodd" /> <path fill="#FF9D0B" d="M70.71 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM24.21 37a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM17.52 48c-1.62 0-3.06.66-4.07 1.87a5.97 5.97 0 0 0-1.33 3.76 7.1 7.1 0 0 0-1.94-.3c-1.55 0-2.95.59-3.94 1.66a5.8 5.8 0 0 0-.8 7 5.3 5.3 0 0 0-1.79 2.82c-.24.9-.48 2.8.8 4.74a5.22 5.22 0 0 0-.37 5.02c1.02 2.32 3.57 4.14 8.52 6.1 3.07 1.22 5.89 2 5.91 2.01a44.33 44.33 0 0 0 10.93 1.6c5.86 0 10.05-1.8 12.46-5.34 3.88-5.69 3.33-10.9-1.7-15.92-2.77-2.78-4.62-6.87-5-7.77-.78-2.66-2.84-5.62-6.25-5.62a5.7 5.7 0 0 0-4.6 2.46c-1-1.26-1.98-2.25-2.86-2.82A7.4 7.4 0 0 0 17.52 48Zm0 4c.51 0 1.14.22 1.82.65 2.14 1.36 6.25 8.43 7.76 11.18.5.92 1.37 1.31 2.14 1.31 1.55 0 2.75-1.53.15-3.48-3.92-2.93-2.55-7.72-.68-8.01.08-.02.17-.02.24-.02 1.7 0 2.45 2.93 2.45 2.93s2.2 5.52 5.98 9.3c3.77 3.77 3.97 6.8 1.22 10.83-1.88 2.75-5.47 3.58-9.16 3.58-3.81 0-7.73-.9-9.92-1.46-.11-.03-13.45-3.8-11.76-7 .28-.54.75-.76 1.34-.76 2.38 0 6.7 3.54 8.57 3.54.41 0 .7-.17.83-.6.79-2.85-12.06-4.05-10.98-8.17.2-.73.71-1.02 1.44-1.02 3.14 0 10.2 5.53 11.68 5.53.11 0 .2-.03.24-.1.74-1.2.33-2.04-4.9-5.2-5.21-3.16-8.88-5.06-6.8-7.33.24-.26.58-.38 1-.38 3.17 0 10.66 6.82 10.66 6.82s2.02 2.1 3.25 2.1c.28 0 .52-.1.68-.38.86-1.46-8.06-8.22-8.56-11.01-.34-1.9.24-2.85 1.31-2.85Z" /> <path fill="#FFD21E" d="M38.6 76.69c2.75-4.04 2.55-7.07-1.22-10.84-3.78-3.77-5.98-9.3-5.98-9.3s-.82-3.2-2.69-2.9c-1.87.3-3.24 5.08.68 8.01 3.91 2.93-.78 4.92-2.29 2.17-1.5-2.75-5.62-9.82-7.76-11.18-2.13-1.35-3.63-.6-3.13 2.2.5 2.79 9.43 9.55 8.56 11-.87 1.47-3.93-1.71-3.93-1.71s-9.57-8.71-11.66-6.44c-2.08 2.27 1.59 4.17 6.8 7.33 5.23 3.16 5.64 4 4.9 5.2-.75 1.2-12.28-8.53-13.36-4.4-1.08 4.11 11.77 5.3 10.98 8.15-.8 2.85-9.06-5.38-10.74-2.18-1.7 3.21 11.65 6.98 11.76 7.01 4.3 1.12 15.25 3.49 19.08-2.12Z" /> <path fill="#FF9D0B" d="M77.4 48c1.62 0 3.07.66 4.07 1.87a5.97 5.97 0 0 1 1.33 3.76 7.1 7.1 0 0 1 1.95-.3c1.55 0 2.95.59 3.94 1.66a5.8 5.8 0 0 1 .8 7 5.3 5.3 0 0 1 1.78 2.82c.24.9.48 2.8-.8 4.74a5.22 5.22 0 0 1 .37 5.02c-1.02 2.32-3.57 4.14-8.51 6.1-3.08 1.22-5.9 2-5.92 2.01a44.33 44.33 0 0 1-10.93 1.6c-5.86 0-10.05-1.8-12.46-5.34-3.88-5.69-3.33-10.9 1.7-15.92 2.78-2.78 4.63-6.87 5.01-7.77.78-2.66 2.83-5.62 6.24-5.62a5.7 5.7 0 0 1 4.6 2.46c1-1.26 1.98-2.25 2.87-2.82A7.4 7.4 0 0 1 77.4 48Zm0 4c-.51 0-1.13.22-1.82.65-2.13 1.36-6.25 8.43-7.76 11.18a2.43 2.43 0 0 1-2.14 1.31c-1.54 0-2.75-1.53-.14-3.48 3.91-2.93 2.54-7.72.67-8.01a1.54 1.54 0 0 0-.24-.02c-1.7 0-2.45 2.93-2.45 2.93s-2.2 5.52-5.97 9.3c-3.78 3.77-3.98 6.8-1.22 10.83 1.87 2.75 5.47 3.58 9.15 3.58 3.82 0 7.73-.9 9.93-1.46.1-.03 13.45-3.8 11.76-7-.29-.54-.75-.76-1.34-.76-2.38 0-6.71 3.54-8.57 3.54-.42 0-.71-.17-.83-.6-.8-2.85 12.05-4.05 10.97-8.17-.19-.73-.7-1.02-1.44-1.02-3.14 0-10.2 5.53-11.68 5.53-.1 0-.19-.03-.23-.1-.74-1.2-.34-2.04 4.88-5.2 5.23-3.16 8.9-5.06 6.8-7.33-.23-.26-.57-.38-.98-.38-3.18 0-10.67 6.82-10.67 6.82s-2.02 2.1-3.24 2.1a.74.74 0 0 1-.68-.38c-.87-1.46 8.05-8.22 8.55-11.01.34-1.9-.24-2.85-1.31-2.85Z" /> <path fill="#FFD21E" d="M56.33 76.69c-2.75-4.04-2.56-7.07 1.22-10.84 3.77-3.77 5.97-9.3 5.97-9.3s.82-3.2 2.7-2.9c1.86.3 3.23 5.08-.68 8.01-3.92 2.93.78 4.92 2.28 2.17 1.51-2.75 5.63-9.82 7.76-11.18 2.13-1.35 3.64-.6 3.13 2.2-.5 2.79-9.42 9.55-8.55 11 .86 1.47 3.92-1.71 3.92-1.71s9.58-8.71 11.66-6.44c2.08 2.27-1.58 4.17-6.8 7.33-5.23 3.16-5.63 4-4.9 5.2.75 1.2 12.28-8.53 13.36-4.4 1.08 4.11-11.76 5.3-10.97 8.15.8 2.85 9.05-5.38 10.74-2.18 1.69 3.21-11.65 6.98-11.76 7.01-4.31 1.12-15.26 3.49-19.08-2.12Z" /></svg>Dataset</a><a class="btn primary" href="#traces">Explore the traces</a></p>
+  <video controls muted playsinline preload="metadata" poster="media/poster.png" src="media/teaser.mp4"></video>
+  <p class="note">The video's conversations and scores are illustrative. The traces further down are real sessions from the dataset.</p>
+</header>
+
+<section id="why" class="wrap">
+  <h2>Where users and agents co-evolve a project</h2>
+  <p class="intro">Benchmark-style data hands the agent one complete spec and checks the result. Real projects are figured out along the way, so our simulated users work that way too.</p>
+  <ol class="points">
+    <li><h3>(1) Open-ended goals</h3><p>Project-level work across many domains and programming languages, with no single right answer.</p></li>
+    <li><h3>(2) Real back-and-forth</h3><p>Users discuss the approach, plan, push back, ask for changes and check the results.</p></li>
+    <li><h3>(3) Co-evolving trajectories</h3><p>Each request reacts to what the agent just said and built. User, agent and codebase evolve together.</p></li>
+  </ol>
+  <p class="same">Same task, different developer, different project: across personas, one task ran anywhere from 2–3 turns of quick acceptance to 9–12 turns of planning and revision.</p>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th>Dataset</th><th>Source</th><th>User text</th><th>Multi-turn</th><th>Training-ready</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://arxiv.org/abs/2504.21798" target="_blank" rel="noopener">SWE-smith trajectories ↗</a></td><td>Synthetic</td><td>–</td><td class="no">✕</td><td class="yes">✓</td></tr>
+      <tr><td><a href="https://www.together.ai/blog/coderforge-preview" target="_blank" rel="noopener">CoderForge-Preview ↗</a></td><td>Synthetic</td><td>–</td><td class="no">✕</td><td class="yes">✓</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2601.20789" target="_blank" rel="noopener">SERA ↗</a></td><td>Synthetic</td><td>–</td><td class="no">✕</td><td class="yes">✓</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2606.16038" target="_blank" rel="noopener">Open-SWE-Traces ↗</a></td><td>Synthetic</td><td>–</td><td class="no">✕</td><td class="yes">✓</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2606.30560" target="_blank" rel="noopener">TraceLab ↗</a></td><td>Real</td><td class="no">✕</td><td class="yes">✓</td><td class="no">✕</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2604.20779" target="_blank" rel="noopener">SWE-Chat ↗</a></td><td>Real</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td></tr>
+      <tr class="ours"><td>SWE-chat Factory</td><td>Synthetic</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">“Training-ready” means redistributable raw traces (user inputs, tool calls and commits) usable without substantial filtering or post-processing.</p>
+  <div class="stats">
+    <div><b>2,993</b><span>sessions analysed</span></div>
+    <div><b>1,034</b><span>project-level goals</span></div>
+    <div><b>18.5K</b><span>user–agent turns</span></div>
+    <div><b>16</b><span>personas</span></div>
+    <div><b>4</b><span>open coding-agent scaffolds</span></div>
+  </div>
+  <p class="note">The public release holds 1,792 sessions from open-weight models on 848 goals, and we are continually scaling it to newer models and more diverse goals.</p>
+</section>
+
+<section id="training" class="wrap">
+  <h2>Training on these sessions</h2>
+  <p class="intro">We fully fine-tuned two open-weight models on 1,129 of our multi-turn interactive sessions (after quality filtering) and tested them on coding benchmarks.</p>
+  <p class="herohead"><span data-model="Qwen3.8-27B">Qwen3.8-27B</span> fine-tuned on our sessions, run in Claude Code (a harness not in the training data)</p>
+  <div class="hero">
+    <article>
+      <h3>SWE-bench Verified</h3><p>Fix real GitHub issues. Share of 244 tasks resolved.</p>
+      <div class="cr ours"><span>Ours</span><i><s style="width:85.2%"></s></i><b>85.2</b></div><div class="cr "><span>Base</span><i><s style="width:73.8%"></s></i><b>73.8</b></div>
+      <footer><span>vs base</span><b>+11.5 points</b></footer>
+    </article>
+    <article>
+      <h3>ProgramBench</h3><p>Rebuild a program from scratch. Hidden tests passed.</p>
+      <div class="cr ours"><span>Ours</span><i><s style="width:41.3%"></s></i><b>41.3</b></div><div class="cr "><span>Base</span><i><s style="width:8.5%"></s></i><b>8.5</b></div>
+      <footer><span>vs base</span><b>+32.8 points</b></footer>
+    </article>
+    <article>
+      <h3>Equal compute</h3><p>Same token budget of <a href="https://www.together.ai/blog/coderforge-preview" target="_blank" rel="noopener">CoderForge</a> data, on SWE-bench.</p>
+      <div class="cr ours"><span>Ours</span><i><s style="width:85.2%"></s></i><b>85.2</b></div><div class="cr "><span>CoderForge</span><i><s style="width:60.7%"></s></i><b>60.7</b></div>
+      <footer><span>vs CoderForge</span><b>+24.6 points</b></footer>
+    </article>
+  </div>
+  <h3>Leaderboard</h3>
+  <div class="seg lbtabs" id="lbtabs"></div>
+  <div class="lbbar"><p class="note" id="lbnote"></p><div class="seg" id="lbharness"><span>Eval Coding Harness</span></div></div>
+  <div class="scroll"><table class="lb" id="lb">
+    <thead><tr><th>Rank</th><th data-sort="model"><button type="button">Model ↕</button></th><th data-sort="k"><button type="button">Training data ↕</button></th><th class="barcell"></th><th class="sc" data-sort="score"><button type="button">Score ↕</button></th><th class="d">vs base</th></tr></thead>
+    <tbody id="lbbody"></tbody>
+  </table></div>
+  <p class="note">Mean of two trials; CoderForge and ProgramBench have one. Trained weights are averaged 50/50 with the base model.</p>
+  <article class="eff">
+    <header><h3>Why it improves: less wasted work</h3><p><span data-model="Qwen3.8-27B">Qwen3.8-27B</span> on SWE-bench under Claude Code, after training on our sessions.</p></header>
+    <div class="effrow">
+      <div><b>−48%</b><span>agent time per solved task</span><code>23.2 → 12.1 min</code></div>
+      <div><b>−57%</b><span>output tokens per solved task</span><code>58K → 25K</code></div>
+      <div><b>−85%</b><span>runs that hit the time limit</span><code>46 → 7 of 240</code></div>
+    </div>
+    <p class="effnote">Most of the SWE-bench gain comes from tasks where the base model ran out of time. With four times the time limit, the base model reaches 88.3% on a 77-task subset, against 90.3% for the trained model at the standard limit.</p>
+  </article>
+  <p class="note">Largest teacher models in the training sessions: <span data-model="MiniMax-M3">MiniMax-M3</span>, <span data-model="DeepSeek-V4.1-Flash">DeepSeek-V4.1-Flash</span>, <span data-model="DeepSeek-V4-Pro">DeepSeek-V4-Pro</span>, <span data-model="GLM-5.3">GLM-5.3</span>, <span data-model="Kimi-K3">Kimi-K3</span>.</p>
+</section>
+
+<section id="findings" class="wrap">
+  <h2>What shapes an interaction</h2>
+  <div class="talk">
+    <h3 class="effh">Beyond pass or fail: how agents talk to users</h3>
+    <p class="intro">Benchmarks score what an agent built, not what it <b>says</b> afterwards. Our traces keep both, and show a clear split: <b>some agents suggest what to do next, others just report and stop.</b></p>
+    <h4>Who proposes a next step?</h4>
+    <p class="what">Share of replies that offer one, for 17 coding agents on the same three tasks, persona and simulator models. Lines show 95% intervals; they overlap for most neighbors.</p>
+    <p class="key"><span class="cl"><i></i>Closed</span><span class="op"><i></i>Open-weight</span></p>
+    <ul class="hbars rank"><li class="cl"><span class="bl"><span data-model="Claude Fable 5.1">Claude Fable 5.1</span></span><span class="bt"><i style="width:57.4%"></i><em style="left:41.5%;width:28.8%"></em></span><b>17%</b></li><li class="op"><span class="bl"><span data-model="DeepSeek V4.1 Flash">DeepSeek V4.1 Flash</span></span><span class="bt"><i style="width:50.6%"></i><em style="left:13.7%;width:76.2%"></em></span><b>15%</b></li><li class="cl"><span class="bl"><span data-model="Claude Opus 5">Claude Opus 5</span></span><span class="bt"><i style="width:50.2%"></i><em style="left:13.0%;width:74.5%"></em></span><b>15%</b></li><li class="op"><span class="bl"><span data-model="DeepSeek V4 Pro">DeepSeek V4 Pro</span></span><span class="bt"><i style="width:45.8%"></i><em style="left:36.1%;width:19.4%"></em></span><b>14%</b></li><li class="op"><span class="bl"><span data-model="Qwen 3.8 Max">Qwen 3.8 Max</span></span><span class="bt"><i style="width:45.8%"></i><em style="left:16.1%;width:57.0%"></em></span><b>14%</b></li><li class="op"><span class="bl"><span data-model="Qwen 3.8 27B">Qwen 3.8 27B</span></span><span class="bt"><i style="width:37.6%"></i><em style="left:7.7%;width:66.9%"></em></span><b>11%</b></li><li class="cl"><span class="bl"><span data-model="Gemini 3.1 Pro">Gemini 3.1 Pro</span></span><span class="bt"><i style="width:35.2%"></i><em style="left:1.9%;width:69.4%"></em></span><b>11%</b></li><li class="cl"><span class="bl"><span data-model="Claude Fable 5">Claude Fable 5</span></span><span class="bt"><i style="width:33.3%"></i><em style="left:10.4%;width:45.9%"></em></span><b>10%</b></li><li class="op"><span class="bl"><span data-model="DeepSeek V4 Flash">DeepSeek V4 Flash</span></span><span class="bt"><i style="width:31.4%"></i><em style="left:8.8%;width:45.3%"></em></span><b>9%</b></li><li class="cl"><span class="bl"><span data-model="Claude Sonnet 5">Claude Sonnet 5</span></span><span class="bt"><i style="width:28.9%"></i><em style="left:4.8%;width:56.3%"></em></span><b>9%</b></li><li class="op"><span class="bl"><span data-model="Kimi K3">Kimi K3</span></span><span class="bt"><i style="width:27.1%"></i><em style="left:11.9%;width:27.8%"></em></span><b>8%</b></li><li class="op"><span class="bl"><span data-model="MiniMax M3">MiniMax M3</span></span><span class="bt"><i style="width:20.4%"></i><em style="left:5.1%;width:30.6%"></em></span><b>6%</b></li><li class="cl"><span class="bl"><span data-model="GPT-5.6 Sol">GPT-5.6 Sol</span></span><span class="bt"><i style="width:2.8%"></i><em style="left:0.0%;width:8.3%"></em></span><b>1%</b></li><li class="cl"><span class="bl"><span data-model="GPT-5.6 Terra">GPT-5.6 Terra</span></span><span class="bt"><i style="width:2.0%"></i><em style="left:0.0%;width:6.1%"></em></span><b>1%</b></li><li class="cl"><span class="bl"><span data-model="GPT-5.6 Luna">GPT-5.6 Luna</span></span><span class="bt"><i style="width:0.4%"></i><em style="left:0.0%;width:1.2%"></em></span><b>0%</b></li><li class="cl"><span class="bl"><span data-model="Gemini 3.7 Flash">Gemini 3.7 Flash</span></span><span class="bt"><i style="width:0.3%"></i><em style="left:0.0%;width:0.9%"></em></span><b>0%</b></li><li class="cl"><span class="bl"><span data-model="Gemini 3.8 Flash">Gemini 3.8 Flash</span></span><span class="bt"><i style="width:0.0%"></i><em style="left:0.0%;width:0.0%"></em></span><b>0%</b></li></ul>
+    <ul class="takes">
+      <li><b>Model families differ.</b> GPT-5.6 and Gemini Flash models almost never offer a next step (0–1%). Claude models do in 9–17% of replies.</li>
+      <li><b>Open vs closed isn’t the divide.</b> Open-weight models average 11% and closed 6%, but leave out the GPT and Gemini Flash models and closed ones average 12%.</li>
+      <li><b>Suggestions steer.</b> The user’s next message picks up the suggested step 47% of the time, against 27% for another sentence in the same reply. Yet they show no clear link to satisfaction or to session length.</li>
+    </ul>
+    <div class="ex ends">
+      <p class="ag"><b><span data-model="Claude Fable 5">Claude Fable 5</span> ends with an offer</b>“If you want the audit findings addressed, the fix is bumping vite to a newer major — say the word and I’ll check what <code>npm audit</code> actually flags.”</p>
+      <p class="ag"><b><span data-model="GPT-5.6 Sol">GPT-5.6 Sol</span> ends with a report</b>“…Added deletion-race and URI-sensitive filename regressions for history reads and backups. Validation: <code>73 passed</code>; Ruff and <code>git diff --check</code> passed.”</p>
+    </div>
+    <details class="exch"><summary>See how users answer a suggestion</summary>
+      <div class="ex"><p class="ag"><b>Agent</b>Want me to fix the IP parsing first, then add proper dial + relay logic?</p><p class="us yes"><b>✓ User accepts</b>yes, fix the IP parsing in handshake.go first… then add proper dial with error handling and only send 0x00 on success, then add the bidirectional relay.</p></div>
+      <div class="ex"><p class="ag"><b>Agent</b>…or do you want me to create server.ts + routes.ts from scratch right now?</p><p class="us no"><b>✕ User rejects</b>no server, no routes - those aren’t part of this. it’s a pure ts lib, no http, no backend.</p></div>
+    </details>
+  </div>
+
+  <h3 class="effh">Which coding agents satisfy the simulated user fastest?</h3>
+  <p class="intro">17 coding-agent models on three tasks. Higher and further left is better. Hover or tap a model.</p>
+  <p class="simset"><b>Simulated user:</b> one persona (reliability-minded) in the CCA scaffold (as are the coding agents), run with up to five models and averaged:<span data-model="Claude Sonnet 5">Claude Sonnet 5</span><span data-model="GPT-5.6 Sol">GPT-5.6 Sol</span><span data-model="Gemini 3.1 Pro">Gemini 3.1 Pro</span><span data-model="Gemini 3.8 Flash">Gemini 3.8 Flash</span><span data-model="Kimi K3">Kimi K3</span></p>
+  <div class="effbox">
+    <div class="seg" id="effaxis" role="group" aria-label="Horizontal axis">
+      <button type="button" data-k="turns" aria-pressed="true">Turns</button>
+      <button type="button" data-k="tokens" aria-pressed="false">Tokens</button>
+    </div>
+    <p class="efflegend">↑ Satisfaction gain per turn (×100)<span id="efffront"><i></i>best trade-off</span><span class="fewkey">Faded: fewer than 4 simulator models</span></p>
+    <div class="effwrap"><div id="effplot"></div><div id="efftip" hidden></div></div>
+    <details><summary>Show as table</summary>
+      <div class="scroll"><table id="efftable"><thead><tr><th>Model</th><th>Gain per turn</th><th>Turns</th><th>Tokens</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </div>
+  <ul class="takes">
+    <li><b>Fewer turns, bigger gains.</b> The two move together (r = −0.75). Claude Opus 5 leads with 29.0 points per turn over 5.9 turns.</li>
+    <li><b>More tokens don’t buy satisfaction.</b> The link is weak (r = −0.15). Gemini 3.7 Flash uses about 4× the tokens of GPT-5.6 Luna and gains less per turn.</li>
+    <li><b>Read it as pace, not code quality.</b> Gain per turn is (last score − first score) over the number of turns, so part of the turns trend is built in.</li>
+  </ul>
+  <div class="findings">
+    <article><h3>Personas change behaviour, not only tone</h3><p>They plan, check and stop differently. Average session length ranges from 2.7 to nearly 10 turns.</p></article>
+    <article><h3>Simulator models differ</h3><p>With goal, persona and agent fixed, swapping the simulator model gives trajectories of 5 to 13 turns.</p></article>
+    <article><h3>Scaffolds work differently</h3><p>At similar session lengths (5.3–5.7 turns), tool calls range from 80 to 217 per run.</p></article>
+  </div>
+</section>
+
+<section id="traces" class="wrap wide">
+  <h2>Explore the traces</h2>
+  <p class="intro">Real sessions from the open-weight part of the dataset. Pick what to compare: one setting changes and the others stay fixed.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="about" id="about"></div>
+  <div class="chips" id="goalpick"></div>
+  <div class="cards" id="cards"></div>
+  <details class="legend">
+    <summary>How to read a trace</summary>
+    <ul>
+      <li><i class="dot user"></i><b>Simulated user</b> writes each request. It is a language model playing one persona.</li>
+      <li><i class="dot user hollow"></i><b>What the user checked</b> lists the commands it ran in the repository before writing.</li>
+      <li><i class="dot user hollow"></i><b>Private thought</b> is the user's reasoning. The coding agent never sees it.</li>
+      <li><i class="dot agent"></i><b>Coding agent</b> replies after its tool calls. Expand them to see each step.</li>
+      <li><i class="dot file"></i><b>Files changed</b> is the commit saved after the agent's turn.</li>
+      <li><i class="dot score"></i><b>Satisfaction</b> (0–1) is the simulated user's own score. It follows perceived progress, not verified code quality.</li>
+    </ul>
+  </details>
+  <div class="bar">
+    <label class="toggle"><input type="checkbox" id="two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v16H3zM14 4h7v16h-7z"/></svg><span>Compare two side by side</span></label>
+    <label class="toggle"><input type="checkbox" id="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H9l-6 4z"/></svg><span>Conversation only</span></label>
+    <span class="hint" id="hint"></span>
+  </div>
+  <div class="panes" id="panes"></div>
+  <p class="note">Long messages, tool arguments and file lists are shortened for the page. Text passed through the release redaction step.</p>
+</section>
+
+<section id="goals" class="wrap">
+  <h2>What the sessions are about</h2>
+  <p class="intro">Goals with publicly released sessions. Pick a language or category, or search. Hover or click a goal for its summary.</p>
+  <p id="diversity"></p>
+  <div id="langs" role="group" aria-label="Filter goals by language"></div>
+  <div class="goalbox">
+    <div class="wheel"><svg id="wheel" viewBox="-110 -110 220 220" aria-label="Goals by category"></svg><ul id="cats"></ul></div>
+    <div class="list">
+      <input id="q" type="search" placeholder="Search titles, domains, languages">
+      <p class="count" id="count"></p>
+      <ul id="goallist"></ul>
+      <div id="gtip" role="tooltip" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section id="factory" class="wrap">
+  <h2>Session statistics</h2>
+  <ul class="nums">
+    <li><b>75K</b>avg. input tokens per agent call</li>
+    <li><b>6.2</b>user turns per session</li>
+    <li><b>176</b>model calls per session</li>
+    <li><b>217K</b>training examples with reasoning</li>
+  </ul>
+  <p class="numsnote">From the 2,993 sessions analyzed in the paper.</p>
+  <div class="ctx">
+    <h3>How long does the context get?</h3>
+    <p class="what">Coding-agent input tokens. A 128K window holds 66% of sessions at their largest call, and 200K holds 97%.</p>
+    <div class="seg" id="ctxaxis" role="group" aria-label="What to count">
+      <button type="button" data-k="peak" aria-pressed="true">Each session’s peak</button>
+      <button type="button" data-k="call" aria-pressed="false">Every agent call</button>
+    </div>
+    <ul id="ctxbars"></ul>
+    <p id="ctxnote"></p>
+    <p class="numsnote">From 2,643 sessions and 443K agent calls with traces available. Agents compact long histories, which shapes this distribution.</p>
+  </div>
+</section>
+
+<section id="cite" class="wrap">
+  <h2>Citation</h2>
+  <div class="bib">
+    <button type="button" id="copybib">Copy</button>
+<pre><code id="bibtex">@misc{fanchiang2026swechatfactory,
+  title  = {SWE-chat Factory: Simulating Complex Coding
+            User-Agent Interactions at Scale},
+  author = {Fan Chiang, Jeffrey Yang and Qadri, Rifaa and Shabihi, Shayan
+            and Huang, Furong and Sehwag, Udari Madhushani and Goldstein, Tom},
+  year   = {2026},
+  eprint = {TODO},
+  archivePrefix = {arXiv},
+  primaryClass  = {TODO},
+  url    = {TODO}
+}</code></pre>
+  </div>
+  <h3>Limitations</h3>
+  <p>The users are simulated, and their satisfaction scores have not been validated against real developers. Treat the sessions as controlled behaviour, not as a sample of how people actually work.</p>
+  <p>The release is mostly raw traces. Before training on them, filter and quality-scan: some sessions end in errors or contain malformed messages.</p>
+</section>
+
+
+<div id="tip" hidden></div>
+<script src="data/personas.js"></script>
+<script src="data/traces.js"></script>
+<script src="data/goals.js"></script>
+<script>
+(() => {
+  const b = document.getElementById('copybib'), c = document.getElementById('bibtex');
+  const say = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1800); };
+  // if the clipboard is blocked, select the text so it can be copied by hand
+  const select = () => { const r = document.createRange(); r.selectNodeContents(c); const g = getSelection(); g.removeAllRanges(); g.addRange(r); say('Selected'); };
+  b.onclick = () => navigator.clipboard ? navigator.clipboard.writeText(c.textContent).then(() => say('Copied'), select) : select();
+})();
+</script>
+<script src="models.js"></script>
+<script src="app.js"></script>
+<script src="training.js"></script>
+<script>document.querySelectorAll('[data-model]').forEach(e => e.replaceChildren(modelName(e.dataset.model, e.textContent)));</script>
+<script>
+(() => {
+  const b = document.getElementById('theme'), r = document.documentElement;
+  const label = () => { const t = r.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; b.setAttribute('aria-label', t); b.title = t; };
+  b.onclick = () => {
+    if (r.dataset.theme === 'dark') delete r.dataset.theme; else r.dataset.theme = 'dark';
+    try { localStorage.setItem('theme', r.dataset.theme || 'light'); } catch (e) {}
+    label();
+  };
+  label();
+})();
+</script>
+<script src="efficiency.js"></script>
+<script src="context.js"></script>
+</body>
+</html>
